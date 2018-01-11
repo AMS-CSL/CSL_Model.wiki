@@ -21,9 +21,10 @@ Travel mode (and travel mode preferences) are expressed as:
 4 = car
 The following code is from how I calculated things in Netlogo.
 ```
-    repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers? = false ]        [ select_peers ] ]
+ 
+repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers? = false ]        [ select_peers ] ]
     let prey other inhabitant
     if prey != nobody
        [ set already_selected_peers?      true 
-         ask prey   [   select_peer ]
+         ask prey   [    ]
 ```
