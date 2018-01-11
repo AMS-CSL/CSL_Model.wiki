@@ -19,18 +19,21 @@ These variable names are as they are used in the Netlogo Model.
 Inhabitant| Attribute | inhabitant's_travel_mode_preference | a randomly assigned mode as agent's preferred mode
 Inhabitant| Attribute | inhabitant's_travel_mode | a randomly assigned mode as agent's  current mode, could be different from agent's preferred mode
 Inhabitant | Attribute | travel_mode_preference | ---
-Inhabitant | variable | relative_difference_in_travel_mode_preference | ---
-Inhabitant | Attribute | inhabitatnt's_travel_mode | ---
+Inhabitant | Attribute| inhabitant's_current_peers | ---
+Inhabitant | Attribute| list_of_other_inhabitants_ inhabitants_inhabitant_is_currently_peer_of | ---
+Inhabitant | Attribute| list_of_other_inhabitants_ inhabitants_inhabitant_was_currently_peer_of | ---
 Inhabitant | Attribute | travel_mode | ---
+Inhabitant | variable | relative_difference_in_travel_mode_preference | ---
 Inhabitant | variable | relative_difference_in_travel_mode | ---
 Inhabitant | variable | relative_difference_home-work distance | ---
-Inhabitant | Attribute| inhabitant's_current_peers | ---
-Inhabitant | variable | list_of_other_inhabitants_ inhabitants_inhabitant_is_currently_peer_of | ---
-Inhabitant | variable | list_of_other_inhabitants_ inhabitants_inhabitant_was_currently_peer_of | ---
+Inhabitant | variable | relative_difference_to_current_peers_travel_mode | ---
+Inhabitant | variable | inhabitant_relative_travel_speed | ---
+Inhabitant | variable| max_difference_travel_mode | ---
 
+### Needs calculation
 
-
-
+|Scope| Category | name    | description    |
+|---| --- | --- | --- |
 
 
 
