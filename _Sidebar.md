@@ -1,7 +1,7 @@
 [**Home**](https://github.com/AMS-CSL/CSL_Model/wiki)
 
 **Dictionary**
-* Netlogo
+* [Netlogo](https://github.com/AMS-CSL/CSL_Model/wiki/Dictionary#netlogo-model)
 * GAMA
 
 **Netlogo Code**
