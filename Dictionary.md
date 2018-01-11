@@ -45,5 +45,7 @@ The GAMA model will have `inhabitant` species. These species analogous to the in
 
 |Scope| Category | name    | description    |
 |---| --- | --- | --- |
-Inhabitant | Attribute | preferred_mode | A mode preferred by the agent 
-Inhabitant | Attribute | selected_mode | A mode selected by the agent.
+Inhabitant | Attribute | mode_preferred | A mode preferred by the agent 
+Inhabitant | Attribute | mode_selected | A mode selected by the agent
+Inhabitant | Attribute | distance_work | ---
+Inhabitant | Attribute | distance_peer | ---
