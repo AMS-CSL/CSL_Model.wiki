@@ -1,7 +1,8 @@
 ### Peer selection
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
 First, all agents select peers.
-1.	To select peers
+
+1. To select peers
 Peers will be selected every time step (or before every relevant decision). Selecting peers is based on the following four factors:
 
 1a) difference in travel mode preference (so if agents have the same preference hey are more likely to become peers)  Travel mode preference is fixed throughout the simulation and will be set randomly at the start of the simulation)
@@ -19,8 +20,10 @@ Travel mode (and travel mode preferences) are expressed as:
 3 = Public Transport;
 4 = car
 The following code is from how I calculated things in Netlogo.
+```
     repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers? = false ]        [ select_peers ] ]
     let prey other inhabitant
     if prey != nobody
        [ set already_selected_peers?      true 
-         ask prey   [   
+         ask prey   [   select_peer ]
+```
