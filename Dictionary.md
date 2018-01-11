@@ -40,3 +40,10 @@ Inhabitant | variable| max_difference_travel_mode | ---
 
 
 # GAMA Model
+
+The GAMA model will have `inhabitant` species. These species analogous to the inhabitants of the net logo model.
+
+|Scope| Category | name    | description    |
+|---| --- | --- | --- |
+Inhabitant | Attribute | preferred_mode | A mode preferred by the agent 
+Inhabitant | Attribute | selected_mode | A mode selected by the agent.
