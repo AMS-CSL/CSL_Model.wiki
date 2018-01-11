@@ -8,7 +8,10 @@ These variable names are as they are used in the Netlogo Model.
 |global | Agent | inhabitant | an agent living in the defined study area of the model
 |   | Agent   |peer | each agent has a list of other agents who become peer(s) if they satisfy a given criteria. They are a subset of `inhabitants`
 Inhabitant| Attribute | inhabitant's_travel_mode_preference | a randomly assigned mode as agent's preferred mode
-Inhabitant| Attribute | inhabitant's_travel_mode | a randomly assigned mode as agent's selected mode
+Inhabitant| Attribute | inhabitant's_travel_mode | a randomly assigned mode as agent's  current mode, could be different from agent's preferred mode
+Inhabitant | Attribute | travel_mode_preference | ---
+Inhabitant | variable | relative_difference_in_travel_mode_preference | ---
+
 
 
 
