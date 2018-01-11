@@ -5,8 +5,9 @@
 * GAMA
 
 **Netlogo Code**
-* [Peer Selection](https://github.com/AMS-CSL/CSL_Model/wiki/Dictionary#netlogo-model)
-* Needs Calculation
+* [Code](https://github.com/AMS-CSL/CSL_Model/wiki/Netlogo-code)
+  - [Peer Selection](https://github.com/AMS-CSL/CSL_Model/wiki/Dictionary#netlogo-model)
+  - Needs Calculation
 
 **GAMA Code**
 * [Peer Selection](https://github.com/AMS-CSL/CSL_Model/wiki/Dictionary#netlogo-model)
