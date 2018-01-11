@@ -5,14 +5,29 @@
 These variable names are as they are used in the Netlogo Model. 
 > The variables as used in GAMA are in the next section.
 
+### Global
+
 |Scope| Category | name    | description    |
 |---| --- | --- | --- |
 |global | Agent | inhabitant | an agent living in the defined study area of the model
 |   | Agent   |peer | each agent has a list of other agents who become peer(s) if they satisfy a given criteria. They are a subset of `inhabitants`
+
+### Inhabitant
+
+|Scope| Category | name    | description    |
+|---| --- | --- | --- |
 Inhabitant| Attribute | inhabitant's_travel_mode_preference | a randomly assigned mode as agent's preferred mode
 Inhabitant| Attribute | inhabitant's_travel_mode | a randomly assigned mode as agent's  current mode, could be different from agent's preferred mode
 Inhabitant | Attribute | travel_mode_preference | ---
 Inhabitant | variable | relative_difference_in_travel_mode_preference | ---
+Inhabitant | Attribute | inhabitatnt's_travel_mode | ---
+Inhabitant | Attribute | travel_mode | ---
+Inhabitant | variable | relative_difference_in_travel_mode | ---
+Inhabitant | variable | relative_difference_home-work distance | ---
+Inhabitant | Attribute| inhabitant's_current_peers | ---
+Inhabitant | variable | list_of_other_inhabitants_ inhabitants_inhabitant_is_currently_peer_of | ---
+Inhabitant | variable | list_of_other_inhabitants_ inhabitants_inhabitant_was_currently_peer_of | ---
+
 
 
 
