@@ -1,3 +1,5 @@
+> attribute is a property of an agent while variable is not a property of an agent but is a result of some calculation or an initial value of an assumption. 
+
 # Netlogo Model
 
 These variable names are as they are used in the Netlogo Model. 
