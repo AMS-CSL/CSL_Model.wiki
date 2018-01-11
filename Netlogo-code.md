@@ -1,4 +1,9 @@
-## Peer selection
+The entire model can be divided into 3 main blocks:
+1. Peer Calculations
+2. Need Calculations
+3. Uncertainty Calculations
+
+## Peer Calculations
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
 First, all agents select peers.
 
@@ -33,3 +38,7 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
        [ set already_selected_peers?      true 
          ask prey   [    ]
 ```
+
+## Needs Calculations
+
+## Uncertainty Calculations
