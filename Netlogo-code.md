@@ -5,13 +5,13 @@ First, all agents select peers.
 ### 1. To select peers
 Peers will be selected every time step (or before every relevant decision). Selecting peers is based on the following four factors:
 
-  * difference in travel mode preference (so if agents have the same preference hey are more likely to become peers)  Travel mode preference is fixed throughout the simulation and will be set randomly at the start of the simulation)
+  * _difference in travel mode preference_ (so if agents have the same preference hey are more likely to become peers)  Travel mode preference is fixed throughout the simulation and will be set randomly at the start of the simulation)
 
-  *   difference in travel mode selected, so if agents have the same travel mode they are more likely to become peers). Travel mode is variable and is calculated every time step (potentially even several times in one time step- every time an agent needs to decide on a new travel.
+  *   _difference in travel mode selected_, so if agents have the same travel mode they are more likely to become peers). Travel mode is variable and is calculated every time step (potentially even several times in one time step- every time an agent needs to decide on a new travel.
 
-* distance between my home and home of potential peer (so if agents live near each other they are more likely to become peers) .
+* _distance between my home and home of potential peer_ (so if agents live near each other they are more likely to become peers) .
 
-*  relative difference in home-work distance. (so if agents travel similar distance too work they are more likely to become peers) .
+*  _relative difference in home-work distance_ (so if agents travel similar distance too work they are more likely to become peers) .
 
 These four factors will then we used to calculate a difference score expressed as the difference between the agent and a potential peer. The 5 agents with the lowest “difference” score will be selected as peers.  
 
