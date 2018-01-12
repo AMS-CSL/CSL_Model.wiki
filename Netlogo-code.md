@@ -6,7 +6,7 @@ The model can be divided into several main blocks:
 4. Behavioral Strategy Calculation
 
 
-## 1. Peer Calculations
+## 1. PEER CALCULATIONS
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
 First, all agents select peers.
 Peers will be selected every time step (or before every relevant decision). Selecting peers is based on the following four factors:
@@ -40,7 +40,7 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
          ask prey   [    ]
 ```
 ___
-## 2. Needs Satisfaction Calculations
+## 2. NEEDS SATISFACTION CALCUALTION
 
 
 Agent calculate an need satisfaction which is build up out of:
@@ -89,7 +89,7 @@ end
 ```
 
 ___
-##  Personal need satisfaction calculations
+##  PERSONAL NEED SATISFACTION CALCULATION
 
 - to calculate_personal_need_satisfaction
 The personal satisfaction an agent experiences relates to doing what one loves. In general, agents feel more satisfied with their choices if they are (more) similar to their preferred activities.
@@ -102,17 +102,17 @@ ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_pref
 
 ```
 ___
-##  Existence need satisfaction calculations
+## EXISTENCE NEED SATISFACTION CALCULATIONS 
 
 The existence need satisfaction an agent experiences relates to the economic means of existence. Here, this is interpreted as being efficient with one time and is therefore expressed as relative speed with which on travels to work/home.
 
 - to calculate_existence_need_satisfaction
 
-```
+
  ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )                                                                                                                                  
                   [  set inhabitant_existence_need_satisfaction     0 ]                                                               
                   [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
- ```
+ 
 
 ###  Total need satisfaction calculations & Ratio
 Agents then calculate the overall need satisfaction level as a combination of the three need satisfaction levels times their respective relative importance. The relative importance per need are set at the beginning of the simulation and are the same for all agents (they are global variables) and do not change throughout the simulation. For this case, I think it makes sense that the relative importance of the needs are equal, so all 0.33.
