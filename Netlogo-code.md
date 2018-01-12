@@ -56,6 +56,7 @@ An agent social need satisfaction relates to the level of satisfaction an agent 
 These two factors(similarity and superiority) are calculated to calculate the social need satisfaction. Similarity is based on selected travel mode, whereas superiority is based on travel-speed (so travel time/ travel distance). Values are between 0 and 1. With 0 being the best and 1 the worst.
 
 ### 2a) Similarity among peers
+``` 
 to calculate_similarity_to_peers 
      ifelse (abs (inhabitant_travel_mode – [travel_mode ] of myself)) = 0
 [ set relative_difference_to_current_peers_travel_mode  0 ]
@@ -64,18 +65,24 @@ to calculate_similarity_to_peers
                ( (abs (inhabitant_travel_mode – [travel_mode ] of myself )) / max_difference_travel_mode)
 ;;travel mode can be 1,2,3 or 4.. max difference is therefore 3; if A is 1 and B is 4
 set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers travel_mode] of inhabitant_current_peers)   /    (count   inhabitant_current_peers) )
-                                                            
+```           
+                                           
 ### 2b) Superiority to peers
+```
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
           [ set superior_to_peers_ratio               0 ]               
           [ set superior_to_peers_ratio            ( inhabitant_relative_travel_time  / (( sum [inhabitant_relative_travel_speed   ] of inhabitant_current_peers) / (count inhabitant_current_peers)) ) ]    
+```
 
 to calculate_social_need_satisfaction 
  The total social need satisfaction is then calculated as the average of the two values.
-    set inhabitant_social_need_satisfaction      ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)                    
+```
+  
+  set inhabitant_social_need_satisfaction      ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)                    
  ;; being similar and superior to peers are equally important. The ratio will be between 0-1
 end  
+```
 
 
 
