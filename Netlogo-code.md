@@ -1,8 +1,10 @@
-The entire model can be divided into 3 main blocks:
+The model can be divided into several main blocks:
 
 1. Peer Calculations
 2. Need Calculations
 3. Uncertainty Calculation
+4. Behavioral Strategy Calculation
+
 
 ## Peer Calculations
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
@@ -68,7 +70,7 @@ to calculate_similarity_to_peers
 set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers travel_mode] of inhabitant_current_peers)   /    (count   inhabitant_current_peers) )
 ```           
                                            
-### 2b) Superiority to peers
+**2b) Superiority to peers**
 ```
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
@@ -87,5 +89,50 @@ end
 ```
 
 
+###  Personal need satisfaction calculations
+to calculate_personal_need_satisfaction
+The personal satisfaction an agent experiences relates to doing what one loves. In general, agents feel more satisfied with their choices if they are (more) similar to their preferred activities.
+Here, the personal need satisfaction relates to travel mode and preferred travel mode.
+```
+      ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_preference ] of myself)) = 0
+   [ set relative_difference_to_current_peers_travel_mode  0 ]
+   [ set relative_difference_to_current_peers_travel_mode   
+( (abs ([ inhabitant_travel_mode ] of myself – [inhabitant_travel_mode_preference ] of myself )) / max_difference_travel_mode)
 
-## Uncertainty Calculations
+```
+
+###  Existence need satisfaction calculations
+
+The existence need satisfaction an agent experiences relates to the economic means of existence. Here, this is interpreted as being efficient with one time and is therefore expressed as relative speed with which on travels to work/home.
+```
+to calculate_existence_need_satisfaction
+ ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )                                                                                                                                  
+                  [  set inhabitant_existence_need_satisfaction     0 ]                                                               
+                  [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
+ ```
+
+###  Total need satisfaction calculations & Ratio
+Agents then calculate the overall need satisfaction level as a combination of the three need satisfaction levels times their respective relative importance. The relative importance per need are set at the beginning of the simulation and are the same for all agents (they are global variables) and do not change throughout the simulation. For this case, I think it makes sense that the relative importance of the needs are equal, so all 0.33.
+Ps: remember that for all need satisfaction levels 0 = the best, and 1 = the worst
+
+```
+to calculate_overall_need_satisfaction
+   set  inhabitants_overall_need_satisfaction 
+      ( ( inhabitant_relative_importance_for_existence_need    *   inhabitant_existence_need_satisfaction )  + 
+         ( inhabitant_relative_importance_for_social_need        *    inhabitant_social_need_satisfaction )     + 
+         ( inhabitant_relative_importance_for_personal_need    *    inhabitant_personal_need_satisfaction )  )
+end  
+```
+
+The overall need satisfaction level is then related to the agent aspiration level. The aspiration level is an agent variable which fixed throughout the simulation and differs per agent. The aspiration level is randomly set between 0 and 1. 
+In order to calculate the relative overall need satisfaction in an intuitive manner, the overall need satisfaction is subtracted from 1. 
+
+```
+to calculate_relative_overall_need_satisfaction
+    ifelse ( ( 1 - inhabitant_overall_need_satisfaction )  >  inhabitant_aspiration_level)
+         [ set inhabitant_overall_need_satisfaction_aspiration_level_ratio    0.75 ]
+         [ set inhabitant_overall_need_satisfaction_aspiration_level_ratio    0.25 ]
+end
+```
+
+# Uncertainty Calculations
