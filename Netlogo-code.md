@@ -109,7 +109,7 @@ The existence need satisfaction an agent experiences relates to the economic mea
 
 - to calculate_existence_need_satisfaction
 
-```c
+```vb
  ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )
           [  set inhabitant_existence_need_satisfaction     0 ]
           [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
@@ -119,7 +119,7 @@ The existence need satisfaction an agent experiences relates to the economic mea
 Agents then calculate the overall need satisfaction level as a combination of the three need satisfaction levels times their respective relative importance. The relative importance per need are set at the beginning of the simulation and are the same for all agents (they are global variables) and do not change throughout the simulation. For this case, I think it makes sense that the relative importance of the needs are equal, so all 0.33.
 Ps: remember that for all need satisfaction levels 0 = the best, and 1 = the worst
 
-```c
+```vbnet
 to calculate_overall_need_satisfaction
    set  inhabitants_overall_need_satisfaction 
       ( ( inhabitant_relative_importance_for_existence_need    *   inhabitant_existence_need_satisfaction )  + 
@@ -131,7 +131,7 @@ end
 The overall need satisfaction level is then related to the agent aspiration level. The aspiration level is an agent variable which fixed throughout the simulation and differs per agent. The aspiration level is randomly set between 0 and 1. 
 In order to calculate the relative overall need satisfaction in an intuitive manner, the overall need satisfaction is subtracted from 1. 
 
-```c
+```vbnet
 to calculate_relative_overall_need_satisfaction
     ifelse ( ( 1 - inhabitant_overall_need_satisfaction )  >  inhabitant_aspiration_level)
          [ set inhabitant_overall_need_satisfaction_aspiration_level_ratio    0.75 ]
