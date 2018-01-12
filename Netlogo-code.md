@@ -1,7 +1,8 @@
 The entire model can be divided into 3 main blocks:
+
 1. Peer Calculations
 2. Need Calculations
-3. Uncertainty Calculations
+3. Uncertainty Calculation
 
 ## Peer Calculations
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
@@ -39,23 +40,23 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
          ask prey   [    ]
 ```
 
-## Needs Calculations
+# Needs Calculations
 
 
 Agent calculate an need satisfaction which is build up out of:
-•	Social need
+•	**Social need**
 Social need has to do with satisfaction related to doing things similar and superior to peers/others
-•	Personal need
+•	**Personal need**
 Personal satisfaction has to do with what one likes to do
-•	Existence need
+•	**Existence need**
 Existence  need satisfaction has to do with 
 These three needs are then joint in an overall need satisfaction calculation and compared to the “aspiration level” of the agent (to calculate the “relative overall need satisfaction”). The aspiration level is fixed throughout the simulation and randomly set per agent at the beginning. The value is between 0-1.
 
-To calculate social need satisfaction
+###  Social need satisfaction calculations
 An agent social need satisfaction relates to the level of satisfaction an agent gets from a specific choice in relation to the choices made by its peers. Agents generally feel more satisfied with their own choices when their choice is relatively similar to that of its peers, while at the same time they feel more satisfied when they are performing slightly better than their peers. 
-These two factors(similarity and superiority) are calculated to calculate the social need satisfaction. Similarity is based on selected travel mode, whereas superiority is based on travel-speed (so travel time/ travel distance). Values are between 0 and 1. With 0 being the best and 1 the worst.
+These two factors(similarity and superiority) are calculated to calculate the social need satisfaction. Similarity is based on selected travel mode, whereas superiority is based on travel-speed (so travel time/ travel distance). Values are between 0 and 1. With 0 being the best and 1 the worst
 
-### 2a) Similarity among peers
+ **2a) Similarity among peers**
 ``` 
 to calculate_similarity_to_peers 
      ifelse (abs (inhabitant_travel_mode – [travel_mode ] of myself)) = 0
@@ -75,7 +76,8 @@ to calculate_superiority_to_peers
           [ set superior_to_peers_ratio            ( inhabitant_relative_travel_time  / (( sum [inhabitant_relative_travel_speed   ] of inhabitant_current_peers) / (count inhabitant_current_peers)) ) ]    
 ```
 
-to calculate_social_need_satisfaction 
+
+### to calculate_social_need_satisfaction 
  The total social need satisfaction is then calculated as the average of the two values.
 ```
   
