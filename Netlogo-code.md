@@ -31,7 +31,7 @@ Travel mode (and travel mode preferences) are expressed as:
 
 The following code is from how I calculated things in Netlogo.
 
-```
+```vbnet
  
 repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers? = false ] [ select_peers ] ]
     let prey other inhabitant
@@ -58,7 +58,7 @@ These two factors(similarity and superiority) are calculated to calculate the so
 
  **Similarity among peers**
 
-```c 
+```vbnet
 to calculate_similarity_to_peers 
      ifelse (abs (inhabitant_travel_mode – [travel_mode ] of myself)) = 0
 [ set relative_difference_to_current_peers_travel_mode  0 ]
@@ -71,7 +71,7 @@ set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers tr
                                            
 **Superiority to peers**
 
-```c
+```vbnet
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
           [ set superior_to_peers_ratio  0 ]               
@@ -83,7 +83,7 @@ end
 **Social Need satisfaction**
  The total social need satisfaction is then calculated as the average of the two values. Being similar and superior to peers are equally important. The ratio will be between 0-1.
 
-```c
+```vbnet
   to calculate_social_need_satisfaction 
     set inhabitant_social_need_satisfaction ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)
   end  
@@ -95,12 +95,13 @@ ___
 - to calculate_personal_need_satisfaction
 The personal satisfaction an agent experiences relates to doing what one loves. In general, agents feel more satisfied with their choices if they are (more) similar to their preferred activities.
 Here, the personal need satisfaction relates to travel mode and preferred travel mode.
-```c
+```vbnet
+to calculate_personal_need_satisfaction
 ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_preference ] of myself)) = 0
    [ set relative_difference_to_current_peers_travel_mode  0 ]
    [ set relative_difference_to_current_peers_travel_mode 
 ( (abs ([ inhabitant_travel_mode ] of myself – [inhabitant_travel_mode_preference ] of myself )) / max_difference_travel_mode)
-
+end
 ```
 ___
 ## EXISTENCE NEED SATISFACTION CALCULATIONS 
@@ -109,10 +110,12 @@ The existence need satisfaction an agent experiences relates to the economic mea
 
 - to calculate_existence_need_satisfaction
 
-```vb
- ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )
-          [  set inhabitant_existence_need_satisfaction     0 ]
-          [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
+```vbnet
+to calculate_existence_need_satisfaction
+ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )
+  [set inhabitant_existence_need_satisfaction 0 ]
+  [set inhabitant_existence_need_satisfaction (inhabitant_relative_travel_speed/ speed_per_travel_mode )]
+end
 ```
 
 ##  Total need satisfaction calculations & Ratio
