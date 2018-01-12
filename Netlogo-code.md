@@ -81,6 +81,7 @@ to calculate_superiority_to_peers
 
 ### to calculate_social_need_satisfaction 
  The total social need satisfaction is then calculated as the average of the two values.
+
 ```
   
   set inhabitant_social_need_satisfaction      ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)                    
@@ -108,11 +109,11 @@ The existence need satisfaction an agent experiences relates to the economic mea
 
 - to calculate_existence_need_satisfaction
 
-
+```
  ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )                                                                                                                                  
                   [  set inhabitant_existence_need_satisfaction     0 ]                                                               
                   [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
- 
+```
 
 ###  Total need satisfaction calculations & Ratio
 Agents then calculate the overall need satisfaction level as a combination of the three need satisfaction levels times their respective relative importance. The relative importance per need are set at the beginning of the simulation and are the same for all agents (they are global variables) and do not change throughout the simulation. For this case, I think it makes sense that the relative importance of the needs are equal, so all 0.33.
