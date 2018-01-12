@@ -40,7 +40,7 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
          ask prey   [    ]
 ```
 ___
-## 2. NEEDS SATISFACTION CALCUALTION
+## 2. NEEDS SATISFACTION CALCUALTIONS
 
 
 Agent calculate an need satisfaction which is build up out of:
@@ -74,23 +74,23 @@ set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers tr
 ```c
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
-          [ set superior_to_peers_ratio               0 ]               
-          [ set superior_to_peers_ratio            ( inhabitant_relative_travel_time  / (( sum [inhabitant_relative_travel_speed   ] of inhabitant_current_peers) / (count inhabitant_current_peers)) ) ]    
+          [ set superior_to_peers_ratio  0 ]               
+          [ set superior_to_peers_ratio ( inhabitant_relative_travel_time  / (( sum [inhabitant_relative_travel_speed   ] of inhabitant_current_peers) / (count inhabitant_current_peers)) ) ]    
+end
 ```
 
 
-### to calculate_social_need_satisfaction 
- The total social need satisfaction is then calculated as the average of the two values.
+**Social Need satisfaction**
+ The total social need satisfaction is then calculated as the average of the two values. Being similar and superior to peers are equally important. The ratio will be between 0-1.
 
 ```c
-  
-  set inhabitant_social_need_satisfaction      ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)                    
- ;; being similar and superior to peers are equally important. The ratio will be between 0-1
-end  
+  to calculate_social_need_satisfaction 
+    set inhabitant_social_need_satisfaction ((superior_to_peers_ratio + similar_to_peers_ratio) / 2)
+  end  
 ```
 
 ___
-##  PERSONAL NEED SATISFACTION CALCULATION
+##  PERSONAL NEED SATISFACTION CALCULATIONS
 
 - to calculate_personal_need_satisfaction
 The personal satisfaction an agent experiences relates to doing what one loves. In general, agents feel more satisfied with their choices if they are (more) similar to their preferred activities.
@@ -98,7 +98,7 @@ Here, the personal need satisfaction relates to travel mode and preferred travel
 ```c
 ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_preference ] of myself)) = 0
    [ set relative_difference_to_current_peers_travel_mode  0 ]
-   [ set relative_difference_to_current_peers_travel_mode   
+   [ set relative_difference_to_current_peers_travel_mode 
 ( (abs ([ inhabitant_travel_mode ] of myself – [inhabitant_travel_mode_preference ] of myself )) / max_difference_travel_mode)
 
 ```
@@ -110,9 +110,9 @@ The existence need satisfaction an agent experiences relates to the economic mea
 - to calculate_existence_need_satisfaction
 
 ```c
- ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )                                                                                                                                  
-                  [  set inhabitant_existence_need_satisfaction     0 ]                                                               
-                  [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
+ ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )
+          [  set inhabitant_existence_need_satisfaction     0 ]
+          [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
 ```
 
 ##  Total need satisfaction calculations & Ratio
@@ -124,7 +124,7 @@ to calculate_overall_need_satisfaction
    set  inhabitants_overall_need_satisfaction 
       ( ( inhabitant_relative_importance_for_existence_need    *   inhabitant_existence_need_satisfaction )  + 
          ( inhabitant_relative_importance_for_social_need        *    inhabitant_social_need_satisfaction )     + 
-         ( inhabitant_relative_importance_for_personal_need    *    inhabitant_personal_need_satisfaction )  )
+         ( inhabitant_relative_importance_for_personal_need    *    inhabitant_personal_need_satisfaction ))
 end  
 ```
 
@@ -140,4 +140,6 @@ end
 ```
 
 
-## Uncertainty Calculations
+## UNCERTAINTY CALCULATIONS
+
+## BEHAVIORAL STRATEGY CALCULATIONS
