@@ -39,8 +39,8 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
        [ set already_selected_peers?      true 
          ask prey   [    ]
 ```
-
-# 2. Needs Satisfaction Calculations
+___
+## 2. Needs Satisfaction Calculations
 
 
 Agent calculate an need satisfaction which is build up out of:
@@ -56,7 +56,8 @@ These three needs are then joint in an overall need satisfaction calculation and
 An agent social need satisfaction relates to the level of satisfaction an agent gets from a specific choice in relation to the choices made by its peers. Agents generally feel more satisfied with their own choices when their choice is relatively similar to that of its peers, while at the same time they feel more satisfied when they are performing slightly better than their peers. 
 These two factors(similarity and superiority) are calculated to calculate the social need satisfaction. Similarity is based on selected travel mode, whereas superiority is based on travel-speed (so travel time/ travel distance). Values are between 0 and 1. With 0 being the best and 1 the worst
 
- ** Similarity among peers**
+ **Similarity among peers**
+
 ``` 
 to calculate_similarity_to_peers 
      ifelse (abs (inhabitant_travel_mode – [travel_mode ] of myself)) = 0
@@ -68,7 +69,8 @@ to calculate_similarity_to_peers
 set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers travel_mode] of inhabitant_current_peers)   /    (count   inhabitant_current_peers) )
 ```           
                                            
-** Superiority to peers**
+**Superiority to peers**
+
 ```
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
@@ -86,24 +88,27 @@ to calculate_superiority_to_peers
 end  
 ```
 
+___
+##  Personal need satisfaction calculations
 
-###  Personal need satisfaction calculations
-to calculate_personal_need_satisfaction
+- to calculate_personal_need_satisfaction
 The personal satisfaction an agent experiences relates to doing what one loves. In general, agents feel more satisfied with their choices if they are (more) similar to their preferred activities.
 Here, the personal need satisfaction relates to travel mode and preferred travel mode.
 ```
-      ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_preference ] of myself)) = 0
+ifelse (abs ([inhabitant_travel_mode] of myself – [inhabitant_travel_mode_preference ] of myself)) = 0
    [ set relative_difference_to_current_peers_travel_mode  0 ]
    [ set relative_difference_to_current_peers_travel_mode   
 ( (abs ([ inhabitant_travel_mode ] of myself – [inhabitant_travel_mode_preference ] of myself )) / max_difference_travel_mode)
 
 ```
-
-###  Existence need satisfaction calculations
+___
+##  Existence need satisfaction calculations
 
 The existence need satisfaction an agent experiences relates to the economic means of existence. Here, this is interpreted as being efficient with one time and is therefore expressed as relative speed with which on travels to work/home.
+
+- to calculate_existence_need_satisfaction
+
 ```
-to calculate_existence_need_satisfaction
  ifelse ( inhabitant_relative_travel_speed   =<   relative_speed_per_travel_mode )                                                                                                                                  
                   [  set inhabitant_existence_need_satisfaction     0 ]                                                               
                   [  set inhabitant_existence_need_satisfaction    (inhabitant_relative_travel_speed   / speed_per_travel_mode )]
@@ -133,4 +138,5 @@ to calculate_relative_overall_need_satisfaction
 end
 ```
 
-# Uncertainty Calculations
+
+## Uncertainty Calculations
