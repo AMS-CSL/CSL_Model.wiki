@@ -1,16 +1,14 @@
 The model can be divided into several main blocks:
 
 1. Peer Calculations
-2. Need Calculations
+2. Need Satisfaction Calculations
 3. Uncertainty Calculation
 4. Behavioral Strategy Calculation
 
 
-## Peer Calculations
+## 1. Peer Calculations
 Agents “interact” mainly with their peer network. Agents compare their experiences, decisions and preferences with their peers. The outcome determines their satisfaction level as well as the uncertainty they experience. Their relative satisfaction level and relative uncertainly then determine their behavioral strategy.
 First, all agents select peers.
-
-### 1. To select peers
 Peers will be selected every time step (or before every relevant decision). Selecting peers is based on the following four factors:
 
   * _difference in travel mode preference_ (so if agents have the same preference hey are more likely to become peers)  Travel mode preference is fixed throughout the simulation and will be set randomly at the start of the simulation)
@@ -42,7 +40,7 @@ repeat (count inhabitant) [ ask one-of inhabitant with [ already_selected_peers?
          ask prey   [    ]
 ```
 
-# Needs Calculations
+# 2. Needs Satisfaction Calculations
 
 
 Agent calculate an need satisfaction which is build up out of:
@@ -58,7 +56,7 @@ These three needs are then joint in an overall need satisfaction calculation and
 An agent social need satisfaction relates to the level of satisfaction an agent gets from a specific choice in relation to the choices made by its peers. Agents generally feel more satisfied with their own choices when their choice is relatively similar to that of its peers, while at the same time they feel more satisfied when they are performing slightly better than their peers. 
 These two factors(similarity and superiority) are calculated to calculate the social need satisfaction. Similarity is based on selected travel mode, whereas superiority is based on travel-speed (so travel time/ travel distance). Values are between 0 and 1. With 0 being the best and 1 the worst
 
- **2a) Similarity among peers**
+ ** Similarity among peers**
 ``` 
 to calculate_similarity_to_peers 
      ifelse (abs (inhabitant_travel_mode – [travel_mode ] of myself)) = 0
@@ -70,7 +68,7 @@ to calculate_similarity_to_peers
 set similar_to_peers_ratio     (( sum  [ relative_difference_to_current_peers travel_mode] of inhabitant_current_peers)   /    (count   inhabitant_current_peers) )
 ```           
                                            
-**2b) Superiority to peers**
+** Superiority to peers**
 ```
 to calculate_superiority_to_peers 
     ifelse ( inhabitant_relative_travel_time   >   ((  sum [inhabitant_relative_travel_time   ] of inhabitant_current_peers)   /    (count inhabitant_current_peers)))                                     
